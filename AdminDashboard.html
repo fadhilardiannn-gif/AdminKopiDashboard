@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+display:flex;
+background:#0f172a;
+color:white;
+}
+
+.sidebar{
+width:220px;
+height:100vh;
+background:#020617;
+padding:20px;
+}
+
+.sidebar h2{
+margin-bottom:30px;
+}
+
+.sidebar a{
+display:block;
+color:white;
+text-decoration:none;
+margin:15px 0;
+padding:10px;
+border-radius:8px;
+}
+
+.sidebar a:hover{
+background:#1e293b;
+}
+
+.main{
+flex:1;
+padding:20px;
+}
+
+.topbar{
+display:flex;
+justify-content:space-between;
+margin-bottom:20px;
+}
+
+.card-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+}
+
+.card{
+background:#1e293b;
+padding:20px;
+border-radius:10px;
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.table{
+margin-top:30px;
+background:#1e293b;
+padding:20px;
+border-radius:10px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+padding:10px;
+text-align:left;
+}
+
+tr:hover{
+background:#334155;
+}
+
+button{
+padding:8px 12px;
+border:none;
+background:#22c55e;
+color:white;
+cursor:pointer;
+border-radius:5px;
+}
+
+.delete{
+background:#ef4444;
+}
+
+.form{
+margin-top:30px;
+background:#1e293b;
+padding:20px;
+border-radius:10px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:none;
+border-radius:5px;
+}
+
+@media(max-width:768px){
+.sidebar{
+display:none;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+<h2>Admin</h2>
+<a href="#">Dashboard</a>
+<a href="#">Products</a>
+<a href="#">Orders</a>
+<a href="#">Users</a>
+</div>
+
+<div class="main">
+
+<div class="topbar">
+<h1>Dashboard</h1>
+<p id="date"></p>
+</div>
+
+<div class="card-container">
+<div class="card">
+<h3>Total Sales</h3>
+<p>Rp 120.000.000</p>
+</div>
+<div class="card">
+<h3>Products</h3>
+<p id="totalProduct">3</p>
+</div>
+<div class="card">
+<h3>Users</h3>
+<p>120</p>
+</div>
+</div>
+
+<div class="table">
+<h2>Product List</h2>
+
+<table id="productTable">
+<tr>
+<th>Nama</th>
+<th>Harga</th>
+<th>Aksi</th>
+</tr>
+
+<tr>
+<td>Kopi Arabica</td>
+<td>50000</td>
+<td>
+<button onclick="hapus(this)">Delete</button>
+</td>
+</tr>
+
+<tr>
+<td>Kopi Robusta</td>
+<td>40000</td>
+<td>
+<button onclick="hapus(this)">Delete</button>
+</td>
+</tr>
+
+</table>
+</div>
+
+<div class="form">
+<h2>Tambah Produk</h2>
+<input type="text" id="nama" placeholder="Nama Produk">
+<input type="number" id="harga" placeholder="Harga">
+<button onclick="tambah()">Tambah</button>
+</div>
+
+</div>
+
+<script>
+function tambah(){
+let nama=document.getElementById("nama").value
+let harga=document.getElementById("harga").value
+
+if(nama==""||harga==""){
+alert("Isi dulu")
+return
+}
+
+let table=document.getElementById("productTable")
+
+let row=table.insertRow()
+row.insertCell(0).innerHTML=nama
+row.insertCell(1).innerHTML=harga
+row.insertCell(2).innerHTML='<button onclick="hapus(this)">Delete</button>'
+
+updateTotal()
+}
+
+function hapus(btn){
+let row=btn.parentNode.parentNode
+row.remove()
+updateTotal()
+}
+
+function updateTotal(){
+let total=document.getElementById("productTable").rows.length-1
+document.getElementById("totalProduct").innerText=total
+}
+
+function waktu(){
+let d=new Date()
+document.getElementById("date").innerText=d.toLocaleString()
+}
+setInterval(waktu,1000)
+</script>
+
+</body>
+</html>
